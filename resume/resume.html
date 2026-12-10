@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Source of public/resume.pdf. Rebuild with `npm run resume`.
+     No phone number or home address: this file is published. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mücahid Enes Deniz – Resume</title>
+<style>
+  @page { size: A4; margin: 10mm 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 8.9pt; line-height: 1.28; color: #000; }
+  h1 { font-size: 18pt; margin: 0; letter-spacing: -0.2pt; }
+  .contact { margin-top: 3pt; }
+  .contact a { color: #000; text-decoration: none; }
+  h2 { font-size: 9.6pt; text-transform: uppercase; letter-spacing: 0.8pt; margin: 7pt 0 3pt; padding-bottom: 1.5pt; border-bottom: 0.8pt solid #000; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .row b { font-size: 9.6pt; }
+  .role { font-style: italic; margin-bottom: 2pt; }
+  ul { margin: 1.5pt 0 4pt; padding-left: 12pt; }
+  li { margin: 0 0 1.5pt; }
+  p { margin: 0 0 3pt; }
+  .skills p { margin: 0 0 1.5pt; }
+</style>
+</head>
+<body>
+<h1>Mücahid Enes Deniz</h1>
+<p class="contact">Istanbul, Türkiye &nbsp;|&nbsp; <a href="mailto:mucahidenesdeniz@gmail.com">mucahidenesdeniz@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/menesdeniz1">linkedin.com/in/menesdeniz1</a> &nbsp;|&nbsp; <a href="https://github.com/menesdeniz1">github.com/menesdeniz1</a> &nbsp;|&nbsp; <a href="https://menesdeniz.itch.io/devir">menesdeniz.itch.io/devir</a></p>
+
+<h2>Professional Summary</h2>
+<p>Software engineer with about two years of experience building and deploying production computer vision and industrial automation systems in C++ and Python, including a patented fiber analysis system running in three factories. Ships tested software quickly by directing AI coding agents, and builds games, including one published title.</p>
+
+<h2>Work Experience</h2>
+<div class="row"><b>Kastamonu Entegre (Hayat Holding)</b><span>Istanbul, TR &nbsp; Jul 2025 – Present</span></div>
+<div class="role">Software Engineer</div>
+<ul>
+  <li>Built three production vision systems (fiber analysis, parquet defect inspection, panel geometry inspection) as the sole developer through their first production release: wrote all of the software and algorithms, from camera acquisition and model training to backend services, databases and operator interfaces.</li>
+  <li><b>Patented Fiber Analysis:</b> Developed and deployed vision software analyzing MDF fibers across three factories, reducing CAPEX by 88% versus the commercial alternative. Named inventor on the patent held by the employer. Current generation in Python: a headless engine and a PySide6 interface communicating over WebSocket IPC, Basler acquisition, YOLO segmentation through ONNX Runtime, Siemens S7 and OPC UA, PostgreSQL and Redis, with an automated test suite that gates every release. The earlier generation was C++/Qt.</li>
+  <li><b>Parquet Defect Inspection:</b> A C++17/Qt 6 application with a five-stage, multithreaded acquisition, stitching and inference pipeline. YOLO segmentation through ONNX Runtime with OpenVINO or DirectML, tiled inference and INT8 quantization, running in real time on Windows industrial PCs with integrated GPUs. Collected and labelled the data and trained the models. In production since June 2026, now on three lines, matching inspectors’ pass/fail decisions on 99.83% of test products; rollout to 18 lines planned.</li>
+  <li><b>Panel Geometry Inspection:</b> Diagonal and squareness measurement to within 5 mm on 8 m panels using dual Basler cameras, OpenCV and PLC derived calibration. C++17 with a UI-independent, unit-tested core library and an HTTP API. In production on one line.</li>
+  <li><b>Truck Load Measurement:</b> Contributed to a system that fuses four SICK LiDAR streams with motion compensation for truck cargo volume estimation; in use at five sites.</li>
+  <li>Management projected EUR 11.57M combined financial impact upon planned rollout of these four projects.</li>
+</ul>
+<div class="row"><b>Kastamonu Entegre (Hayat Holding)</b><span>Istanbul, TR &nbsp; Jul 2024 – Jun 2025</span></div>
+<div class="role">TalenTree Long-Term Intern</div>
+<ul><li>Supported industrial AI software development and deployment; served as Scrum Master on a Sustainable Supplier Selection project.</li></ul>
+<div class="row"><b>Harpeon</b><span>Jul 2023 – Sep 2023</span></div>
+<div class="role">Mobile Application Development Intern</div>
+<ul><li>Built an API integrated weather app and an office reservation UI prototype using React Native and Expo.</li></ul>
+
+<h2>Projects</h2>
+<ul>
+  <li><b>Devir</b> (TypeScript, PixiJS 8, Vite): Published single-player browser strategy game with five ages, 15 units, 10 towers and three AI difficulty levels. Deterministic simulation core with seeded randomness and checksummed saves; an architecture test enforces the layer rules; covered by unit and end-to-end tests. Built by directing AI coding agents.</li>
+  <li><b>Travelplan</b> (Python, Playwright, SQLite): Route and fare search engine that combines flights with train and bus legs: best-first chain search over a fixed flight-search budget, calendar-price pruning, time-zone-aware connection rules, cost and risk scoring; automated tests run in GitHub Actions. Built by directing AI coding agents.</li>
+  <li><b>Dad’s on Duty</b> (Godot 4, GDScript, ENet): Online co-op physics game, a hobby project in development. Host-authoritative networking (binary snapshots, clock sync, server-side validation), navigation and perception AI, proximity voice chat. Built by directing AI coding agents.</li>
+  <li><b>Open-source contribution:</b> Built map-mode, presenter and annotation features for docwalk, a Markdown-to-slides web app (TypeScript, React); developed with AI coding agents.</li>
+</ul>
+
+<h2>Education</h2>
+<div class="row"><span><b>B.Sc., Computer Engineering</b> (English, Full Scholarship), Bahçeşehir University, Istanbul, TR</span><span>Sep 2020 – Jun 2025</span></div>
+<div class="row"><span><b>Science &amp; Math</b>, Bornova Anatolian High School, Izmir, TR</span><span>Sep 2016 – Jun 2020</span></div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Languages:</b> C++, Python, C#, TypeScript, JavaScript, SQL</p>
+  <p><b>Computer Vision &amp; ML:</b> OpenCV, PyTorch (Ultralytics YOLO), ONNX Runtime (OpenVINO, DirectML), INT8 quantization</p>
+  <p><b>Systems &amp; Backend:</b> Qt, PySide6, FastAPI, Flask, Redis, PostgreSQL, SQLite, Kafka, multithreading, IPC, WebSocket</p>
+  <p><b>Industrial Integration:</b> Basler Pylon, SICK LiDAR, Siemens S7 / Snap7, OPC UA</p>
+  <p><b>Testing &amp; Deployment:</b> Git, Docker Compose, GitHub Actions, CMake, CTest, pytest, Vitest, Playwright</p>
+  <p><b>Game Development:</b> Unity, Godot, PixiJS &nbsp;·&nbsp; <b>Spoken languages:</b> Turkish (native), English (advanced)</p>
+</div>
+</body>
+</html>
