@@ -156,7 +156,7 @@ export const projects: Project[] = [
 
 export const skills = [
   { area: 'Languages', items: 'C++, Python, C#, TypeScript, JavaScript, SQL' },
-  { area: 'Computer vision & ML', items: 'OpenCV, PyTorch (Ultralytics YOLO), ONNX Runtime (OpenVINO, DirectML), INT8 quantization' },
+  { area: 'Computer vision & ML', items: 'OpenCV, PyTorch (Ultralytics YOLO), CUDA training, ONNX Runtime (OpenVINO, DirectML), INT8 quantization' },
   { area: 'Systems & backend', items: 'Qt, PySide6, FastAPI, Flask, PostgreSQL, Redis, SQLite, Kafka, multithreading, IPC' },
   { area: 'Industrial integration', items: 'Basler Pylon, SICK LiDAR, Siemens S7, OPC UA' },
   { area: 'Testing & delivery', items: 'Git, Docker Compose, GitHub Actions, CMake, CTest, pytest, Vitest, Playwright' },
