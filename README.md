@@ -1,11 +1,36 @@
-# Enes Deniz — personal portfolio source
+# Enes Deniz: personal portfolio site
 
-Current personal-site snapshot built with Next.js, React, TypeScript and Tailwind. This September 2026 publication edition starts a new history; the original repository and inherited blog/template history are preserved in a private local backup, not redistributed here.
+Source of Mücahid Enes Deniz's one-page portfolio site: hero, about, work experience, featured projects and contact. It uses Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 and Framer Motion. The repository's GitHub homepage points to a Vercel deployment.
 
-The earlier site was based on [leerob/next-mdx-blog](https://github.com/leerob/next-mdx-blog). Old upstream blog content, key-like examples and environment files are excluded. This snapshot must not be presented as proof that all historical framework/template work was authored by Enes Deniz. No blanket third-party license is granted.
+## Design and lineage
+
+- The visual design adapts Brittany Chiang's v4 portfolio ([bchiang7/v4](https://github.com/bchiang7/v4)); the page footer credits it.
+- The earlier site started from [leerob/next-mdx-blog](https://github.com/leerob/next-mdx-blog). This September 2026 edition starts a new history; the old blog content, key-like examples and environment files stay out of it, and a private local backup keeps the inherited history.
+- This repository does not prove that all framework or template code is Enes Deniz's own work. No blanket third-party licence is granted; dependencies keep their own licences.
+
+## Layout
+
+- `app/page.tsx`: assembles the sections with staggered Framer Motion entry.
+- `app/layout.tsx`: metadata, fonts, navigation, social and email sidebars, Vercel Analytics.
+- `app/components/`: `Hero`, `About`, `Experience` (tabbed job list), `FeaturedProjects`, `Contact`, plus small shared pieces.
+- `public/resume.pdf`: one-page CV without a phone number, linked from the Resume button.
+- `next.config.ts` and `mdx-components.tsx`: MDX setup kept from the earlier blog. The optional database-backed redirects run only when `POSTGRES_URL` is set.
+
+Experience and project text lives as data arrays in `app/components/Experience.tsx` and `app/components/FeaturedProjects.tsx`. Edit those to update the site.
 
 ## Run
 
-Use Node.js 22: `npm ci`, `npm run dev`. Build with `npm run build`. Google font downloads require internet access. Source publication does not deploy the site or verify ownership of referenced external domains.
+Use Node.js 22:
 
-Project descriptions are summaries, not measured business outcomes. Replace/update contact details locally as needed; a one-page CV PDF without a phone number is bundled (`public/resume.pdf`); no private company source is included. Dependencies retain their own licenses.
+```sh
+npm ci
+npm run dev
+npm run build
+npm start
+```
+
+The build downloads Google fonts, so it needs internet access. The repository has no automated tests or CI.
+
+## Scope
+
+Project descriptions are summaries, not measured business outcomes. No private company source code is included.
