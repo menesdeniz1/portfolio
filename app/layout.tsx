@@ -1,11 +1,11 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Archivo } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { SITE_URL } from './site';
 import { links, profile } from './content';
 
-const inter = Inter({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-inter' });
+const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap', variable: '--font-archivo' });
 
 const title = `${profile.name} · Software Engineer: Vision, Automation & Full-Stack`;
 
@@ -35,15 +35,15 @@ export const viewport: Viewport = {
 };
 
 const nav = [
-  { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
+  { href: '#experience', label: 'Experience' },
   { href: '#skills', label: 'Skills' },
   { href: '#contact', label: 'Contact' }
 ];
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={archivo.variable}>
       <body className="min-h-screen antialiased">
         <a
           href="#main"
@@ -52,9 +52,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
 
-        <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur supports-[backdrop-filter]:bg-bg/70">
-          <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-5">
-            <a href="#top" className="text-[15px] font-semibold tracking-tight">
+        <header className="sticky top-0 z-40 border-b border-line bg-bg">
+          <div className="mx-auto flex h-14 max-w-[69rem] items-center justify-between px-5">
+            <a href="#top" className="font-semibold">
               {profile.shortName}
             </a>
             <nav aria-label="Sections" className="flex items-center gap-5 text-sm">
@@ -69,7 +69,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </ul>
               <a
                 href={links.resume}
-                className="rounded-full border border-line px-3.5 py-1.5 font-medium transition-colors hover:border-accent hover:text-accent"
+                className="rounded-md border border-line px-3.5 py-1.5 font-medium transition-colors hover:border-accent hover:text-accent"
               >
                 Resume
               </a>
@@ -77,11 +77,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </header>
 
-        <main id="main" tabIndex={-1} className="mx-auto max-w-3xl px-5 outline-none">
+        <main id="main" tabIndex={-1} className="mx-auto max-w-[69rem] px-5 outline-none">
           {children}
         </main>
 
-        <footer className="mx-auto max-w-3xl border-t border-line px-5 py-10 text-sm text-muted">
+        <footer className="mx-auto max-w-[69rem] border-t border-line px-5 py-10 text-sm text-muted">
           <p>
             © {new Date().getFullYear()} {profile.name}. Built with Next.js and Tailwind CSS.{' '}
             <a href="https://github.com/menesdeniz1/portfolio" className="link">

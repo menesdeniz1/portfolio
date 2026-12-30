@@ -33,8 +33,7 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -67,10 +66,19 @@ body {
   border-radius: 2px;
 }
 
+/* Headings use the same family as the text, wider and heavier. */
+.display {
+  font-weight: 700;
+  font-stretch: 118%;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
 /* Underlined text link used in prose and link rows. */
 .link {
   text-decoration-line: underline;
-  text-decoration-color: var(--line);
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition: text-decoration-color 150ms, color 150ms;

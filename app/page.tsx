@@ -1,23 +1,23 @@
 import Image from 'next/image';
 import { SITE_URL } from './site';
 import {
-  capabilities,
   education,
   featured,
-  highlights,
   jobs,
   languages,
   links,
+  more,
   profile,
-  projects,
+  shown,
   skills,
-  type Project
+  type Project,
+  type ShownProject
 } from './content';
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 border-t border-line py-16 sm:py-20">
-      <h2 id={`${id}-title`} className="mb-10 font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-14 border-t border-line pb-20 pt-14 sm:pb-28 sm:pt-20">
+      <h2 id={`${id}-title`} className="display mb-10 text-3xl sm:mb-14 sm:text-4xl">
         {title}
       </h2>
       {children}
@@ -25,29 +25,42 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
-function Tags({ items }: { items: string[] }) {
+function ProjectText({ project, large = false }: { project: Project; large?: boolean }) {
   return (
-    <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-1.5">
-      {items.map((tag) => (
-        <li key={tag} className="rounded-full border border-line px-2.5 py-0.5 font-mono text-[11px] text-muted">
-          {tag}
-        </li>
-      ))}
-    </ul>
+    <div>
+      <h3 className={large ? 'display text-2xl sm:text-3xl' : 'text-xl font-semibold'}>{project.name}</h3>
+      <p className="mt-1 text-accent">{project.kind}</p>
+      <p className="mt-4 max-w-[65ch] leading-relaxed">{project.text}</p>
+      <p className="mt-3 max-w-[65ch] text-[15px] leading-relaxed text-muted">
+        {project.tech}.{project.agents && ' Built by directing AI coding agents.'}
+      </p>
+      {project.links.length > 0 && (
+        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-medium">
+          {project.links.map((l) => (
+            <a key={l.href} href={l.href} className="link">
+              {l.label}
+            </a>
+          ))}
+        </p>
+      )}
+    </div>
   );
 }
 
-function LinkRow({ items }: { items: Project['links'] }) {
-  if (items.length === 0) return null;
+function Shot({ image, sizes, priority = false }: { image: ShownProject['image']; sizes: string; priority?: boolean }) {
   return (
-    <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
-      {items.map((l) => (
-        <a key={l.href} href={l.href} className="link">
-          {l.label}
-          <span aria-hidden="true"> ↗</span>
-        </a>
-      ))}
-    </p>
+    <figure>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        sizes={sizes}
+        priority={priority}
+        className="h-auto w-full rounded-lg border border-line"
+      />
+      {image.caption && <figcaption className="mt-2 text-sm text-muted">{image.caption}</figcaption>}
+    </figure>
   );
 }
 
@@ -66,6 +79,7 @@ const personJsonLd = {
 };
 
 export default function Page() {
+  const [pair, wide] = [shown.slice(0, 2), shown[2]];
   return (
     <>
       <script
@@ -73,165 +87,145 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }}
       />
 
-      <section id="top" aria-labelledby="intro-title" className="scroll-mt-20 pb-16 pt-20 sm:pb-20 sm:pt-28">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
-          {profile.role} · {profile.location}
-        </p>
-        <h1 id="intro-title" className="mt-5 text-4xl font-semibold tracking-tight sm:text-6xl">
+      <section id="top" aria-labelledby="intro-title" className="scroll-mt-20 pb-16 pt-14 sm:pb-20 sm:pt-20">
+        <h1 id="intro-title" className="display text-[2.6rem] leading-[1.02] sm:text-7xl">
           {profile.name}
         </h1>
-        <p className="mt-3 text-lg font-medium text-accent sm:text-xl">{profile.focus}</p>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{profile.summary}</p>
-        <div className="mt-9 flex flex-wrap items-center gap-3 text-sm font-medium">
-          <a
-            href={links.resume}
-            className="rounded-full bg-fg px-5 py-2.5 text-bg transition-opacity hover:opacity-85"
-          >
+        <p className="mt-5 text-xl font-medium text-accent sm:text-2xl">{profile.focus}</p>
+        <p className="mt-6 max-w-[62ch] text-lg leading-relaxed sm:text-xl sm:leading-relaxed">{profile.summary}</p>
+        <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-muted">
+          Software engineer at Kastamonu Entegre in Istanbul, where I built{' '}
+          <a href="#experience" className="link text-fg">
+            three production vision systems
+          </a>
+          , including a patented one running in three factories.
+        </p>
+        <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 font-medium">
+          <a href={links.resume} className="rounded-md bg-fg px-5 py-3 text-bg transition-colors hover:bg-accent">
             View resume
           </a>
-          <a href={`mailto:${profile.email}`} className="rounded-full border border-line px-5 py-2.5 transition-colors hover:border-accent hover:text-accent">
+          <a href={`mailto:${profile.email}`} className="link">
             Email me
           </a>
-          <span className="flex gap-5 sm:ml-3">
-            <a href={links.github} className="link">
-              GitHub
-            </a>
-            <a href={links.linkedin} className="link">
-              LinkedIn
-            </a>
-          </span>
+          <a href={links.github} className="link">
+            GitHub
+          </a>
+          <a href={links.linkedin} className="link">
+            LinkedIn
+          </a>
         </div>
-
-        <ul aria-label="Highlights" className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
-          {highlights.map((h) => (
-            <li key={h.label} className="border-l-2 border-accent pl-4">
-              <p className="text-2xl font-semibold tracking-tight">{h.value}</p>
-              <p className="mt-1 text-sm leading-snug text-muted">{h.label}</p>
-            </li>
-          ))}
-        </ul>
       </section>
 
-      <Section id="what-i-build" title="What I build">
-        <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          {capabilities.map((c) => (
-            <li key={c.title}>
-              <h3 className="font-semibold tracking-tight">{c.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted">{c.text}</p>
-            </li>
+      <Section id="projects" title="Projects">
+        <article>
+          <Shot image={featured.image} sizes="(min-width: 1104px) 1064px, 100vw" priority />
+          <div className="mt-7">
+            <ProjectText project={featured} large />
+          </div>
+        </article>
+
+        <div className="mt-20 grid gap-x-10 gap-y-16 md:grid-cols-2">
+          {pair.map((p) => (
+            <article key={p.name}>
+              <Shot image={p.image} sizes="(min-width: 768px) 512px, 100vw" />
+              <div className="mt-6">
+                <ProjectText project={p} />
+              </div>
+            </article>
           ))}
-        </ul>
+        </div>
+
+        <article className="mt-20 grid items-center gap-x-10 gap-y-6 md:grid-cols-[3fr_2fr]">
+          <Shot image={wide.image} sizes="(min-width: 768px) 620px, 100vw" />
+          <ProjectText project={wide} />
+        </article>
+
+        <div className="mt-20 grid gap-x-10 gap-y-12 border-t border-line pt-10 md:grid-cols-3">
+          {more.map((p) => (
+            <article key={p.name}>
+              <ProjectText project={p} />
+            </article>
+          ))}
+        </div>
       </Section>
 
       <Section id="experience" title="Experience">
-        <ol className="space-y-14">
+        <ol className="space-y-16">
           {jobs.map((job) => (
-            <li key={`${job.role}-${job.period}`}>
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="text-lg font-semibold tracking-tight">
-                  {job.role} <span className="font-normal text-muted">· {job.company}</span>
-                </h3>
-                <p className="shrink-0 font-mono text-xs text-muted">
+            <li key={`${job.role}-${job.period}`} className="grid gap-x-10 gap-y-4 md:grid-cols-[15rem_1fr]">
+              <div>
+                <h3 className="text-xl font-semibold leading-snug">{job.role}</h3>
+                <p className="mt-1">{job.company}</p>
+                <p className="mt-1 text-[15px] tabular-nums text-muted">
                   {job.period}
-                  {job.location ? ` · ${job.location}` : ''}
+                  {job.location ? `, ${job.location}` : ''}
                 </p>
               </div>
-              <p className="mt-3 leading-relaxed text-muted">{job.summary}</p>
-
-              {job.systems && (
-                <ul className="mt-8 space-y-8">
-                  {job.systems.map((s) => (
-                    <li key={s.name} className="border-l border-line pl-5">
-                      <h4 className="font-semibold">{s.name}</h4>
-                      <p className="mt-2 leading-relaxed text-muted">{s.text}</p>
-                      <Tags items={s.tags} />
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {job.note && <p className="mt-8 text-sm leading-relaxed text-muted">{job.note}</p>}
+              <div>
+                <p className="max-w-[68ch] leading-relaxed">{job.summary}</p>
+                {job.systems && (
+                  <ul className="mt-8">
+                    {job.systems.map((s) => (
+                      <li key={s.name} className="border-t border-line py-7">
+                        <div className="flex flex-col gap-x-6 sm:flex-row sm:items-baseline sm:justify-between">
+                          <h4 className="text-lg font-semibold">{s.name}</h4>
+                          <p className="shrink-0 text-accent">{s.runs}</p>
+                        </div>
+                        <p className="mt-3 max-w-[68ch] leading-relaxed">{s.text}</p>
+                        <p className="mt-3 text-[15px] text-muted">{s.tech}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {job.note && <p className="border-t border-line pt-7 text-[15px] leading-relaxed text-muted">{job.note}</p>}
+              </div>
             </li>
           ))}
         </ol>
       </Section>
 
-      <Section id="projects" title="Projects">
-        <article aria-labelledby="project-devir">
-          {featured.image && (
-            <a href={featured.links[0].href} className="block overflow-hidden rounded-xl border border-line">
-              <Image
-                src={featured.image.src}
-                alt={featured.image.alt}
-                width={featured.image.width}
-                height={featured.image.height}
-                sizes="(min-width: 768px) 728px, 100vw"
-                className="h-auto w-full transition-transform duration-500 motion-safe:hover:scale-[1.015]"
-              />
-            </a>
-          )}
-          <p className="mt-6 font-mono text-xs uppercase tracking-[0.18em] text-muted">{featured.kind}</p>
-          <h3 id="project-devir" className="mt-2 text-2xl font-semibold tracking-tight">
-            {featured.name}
-          </h3>
-          <p className="mt-3 leading-relaxed text-muted">{featured.text}</p>
-          <Tags items={featured.tags} />
-          <LinkRow items={featured.links} />
-        </article>
-
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2">
-          {projects.map((p) => (
-            <li key={p.name} className="flex flex-col rounded-xl border border-line bg-surface p-6 sm:last:odd:col-span-2">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{p.kind}</p>
-              <h3 className="mt-2 text-lg font-semibold tracking-tight">{p.name}</h3>
-              <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{p.text}</p>
-              <Tags items={p.tags} />
-              <LinkRow items={p.links} />
-            </li>
-          ))}
-        </ul>
-      </Section>
-
       <Section id="skills" title="Skills">
-        <dl className="divide-y divide-line">
+        <dl>
           {skills.map((s) => (
-            <div key={s.area} className="grid gap-1 py-4 first:pt-0 sm:grid-cols-[13rem_1fr] sm:gap-6">
-              <dt className="font-medium">{s.area}</dt>
-              <dd className="text-muted">{s.items}</dd>
+            <div key={s.area} className="grid gap-x-10 gap-y-1 border-t border-line py-4 first:border-t-0 first:pt-0 md:grid-cols-[15rem_1fr]">
+              <dt className="font-semibold">{s.area}</dt>
+              <dd className="leading-relaxed">{s.items}</dd>
             </div>
           ))}
         </dl>
 
-        <div className="mt-14 grid gap-10 sm:grid-cols-2">
+        <div className="mt-16 grid gap-10 md:grid-cols-3">
           <div>
-            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Education</h3>
-            <p className="mt-3 font-semibold">{education.degree}</p>
-            <p className="text-muted">{education.school}</p>
-            <p className="mt-1 text-sm text-muted">
-              {education.period} · {education.detail}
+            <h3 className="text-xl font-semibold">Education</h3>
+            <p className="mt-3 leading-relaxed">
+              {education.degree}, {education.school}
+            </p>
+            <p className="mt-1 text-[15px] text-muted">
+              {education.period}. {education.detail}.
             </p>
           </div>
           <div>
-            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Languages</h3>
-            <p className="mt-3 text-muted">{languages}</p>
-            <h3 className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-muted">How I work</h3>
-            <p className="mt-3 leading-relaxed text-muted">
-              In my personal projects I direct AI coding agents such as Claude Code. I define the architecture, the
-              tests and the acceptance criteria. Projects built that way say so above.
+            <h3 className="text-xl font-semibold">Spoken languages</h3>
+            <p className="mt-3 leading-relaxed">{languages}</p>
+          </div>
+          <div>
+            <h3 className="text-xl font-semibold">How I work</h3>
+            <p className="mt-3 leading-relaxed">
+              In my personal projects I direct AI coding agents such as Claude Code. I set the architecture, the test
+              strategy and the acceptance criteria.
             </p>
           </div>
         </div>
       </Section>
 
       <Section id="contact" title="Contact">
-        <p className="max-w-xl text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">
-          The quickest way to reach me is email.
-        </p>
-        <p className="mt-6">
-          <a href={`mailto:${profile.email}`} className="link text-lg font-medium">
+        <p className="max-w-[62ch] text-lg leading-relaxed">The quickest way to reach me is email.</p>
+        <p className="mt-4">
+          <a href={`mailto:${profile.email}`} className="link break-words text-xl font-medium sm:text-2xl">
             {profile.email}
           </a>
         </p>
-        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+        <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-medium">
           <a href={links.linkedin} className="link">
             LinkedIn
           </a>

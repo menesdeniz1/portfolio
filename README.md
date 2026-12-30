@@ -6,14 +6,14 @@ The site is built by directing AI coding agents; the commit history records the 
 
 ## Where things live
 
-- `app/content.ts`: the profile, highlights, jobs, projects, skills, education and languages. Edit this file to change that content.
+- `app/content.ts`: the profile, jobs, projects, skills, education and languages. Edit this file to change that content.
 - `app/page.tsx` and `app/layout.tsx`: the page, header and footer, metadata and the `Person` structured data. A few fixed texts also live here, such as the "How I work" paragraph, the page title, and the employer and school in the structured data.
 - `app/opengraph-image.tsx`, `app/icon.svg`, `app/robots.ts`, `app/sitemap.ts`: the social preview image, the favicon and the crawler files.
 - `app/site.ts`: the canonical site URL. On Vercel it comes from `VERCEL_PROJECT_PRODUCTION_URL`, so a custom domain added there becomes the canonical URL without a code change; elsewhere it falls back to the current Vercel address.
 - `resume/resume.html`: the source of `public/resume.pdf`. It is written separately from `app/content.ts`, so update both when a fact changes.
 - `public/projects/`: project screenshots.
 
-The design follows the system colour scheme (light and dark), with one accent colour and Inter. The page has no client components of its own and uses Vercel Analytics.
+The design follows the system colour scheme (light and dark), with one accent colour and Archivo. The page has no client components of its own and uses Vercel Analytics.
 
 ## Run
 
