@@ -3,4 +3,4 @@
 // production address is used.
 export const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : 'https://portfolio-dgfg.vercel.app';
+  : 'https://menesdeniz.vercel.app';

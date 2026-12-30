@@ -1,6 +1,6 @@
 # Enes Deniz: personal portfolio site
 
-Source of Mücahid Enes Deniz's one-page portfolio: experience, projects, skills and contact, with a one-page resume PDF. It is a static Next.js 16 site (App Router, React 19, TypeScript, Tailwind CSS 4) deployed on Vercel at [portfolio-dgfg.vercel.app](https://portfolio-dgfg.vercel.app).
+Source of Mücahid Enes Deniz's one-page portfolio: experience, projects, skills and contact, with a one-page resume PDF. It is a static Next.js 16 site (App Router, React 19, TypeScript, Tailwind CSS 4) deployed on Vercel at [menesdeniz.vercel.app](https://menesdeniz.vercel.app).
 
 The site is built by directing AI coding agents; the commit history records the agent as author or co-author of every commit after the first snapshot.
 
