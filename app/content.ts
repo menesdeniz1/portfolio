@@ -18,8 +18,7 @@ export const profile = {
 export const links = {
   github: 'https://github.com/menesdeniz1',
   linkedin: 'https://www.linkedin.com/in/menesdeniz1',
-  itch: 'https://menesdeniz.itch.io/devir',
-  resume: '/resume.pdf'
+  itch: 'https://menesdeniz.itch.io/devir'
 };
 
 export type Job = {

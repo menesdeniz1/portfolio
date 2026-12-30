@@ -101,10 +101,7 @@ export default function Page() {
           , including a patented one running in three factories.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 font-medium">
-          <a href={links.resume} className="rounded-md bg-fg px-5 py-3 text-bg transition-colors hover:bg-accent">
-            View resume
-          </a>
-          <a href={`mailto:${profile.email}`} className="link">
+          <a href={`mailto:${profile.email}`} className="rounded-md bg-fg px-5 py-3 text-bg transition-colors hover:bg-accent">
             Email me
           </a>
           <a href={links.github} className="link">
@@ -234,9 +231,6 @@ export default function Page() {
           </a>
           <a href={links.itch} className="link">
             itch.io
-          </a>
-          <a href={links.resume} className="link">
-            Resume (PDF)
           </a>
         </p>
       </Section>

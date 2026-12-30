@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { Archivo } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { SITE_URL } from './site';
-import { links, profile } from './content';
+import { profile } from './content';
 
 const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], display: 'swap', variable: '--font-archivo' });
 
@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 const nav = [
   { href: '#projects', label: 'Projects' },
   { href: '#experience', label: 'Experience' },
-  { href: '#skills', label: 'Skills' },
+  { href: '#skills', label: 'Skills', wideOnly: true },
   { href: '#contact', label: 'Contact' }
 ];
 
@@ -57,22 +57,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <a href="#top" className="font-semibold">
               {profile.shortName}
             </a>
-            <nav aria-label="Sections" className="flex items-center gap-5 text-sm">
-              <ul className="hidden items-center gap-5 sm:flex">
+            <nav aria-label="Sections" className="text-sm">
+              <ul className="flex items-center gap-4 sm:gap-6">
                 {nav.map((item) => (
-                  <li key={item.href}>
+                  <li key={item.href} className={item.wideOnly ? 'hidden sm:block' : undefined}>
                     <a href={item.href} className="text-muted transition-colors hover:text-fg">
                       {item.label}
                     </a>
                   </li>
                 ))}
               </ul>
-              <a
-                href={links.resume}
-                className="rounded-md border border-line px-3.5 py-1.5 font-medium transition-colors hover:border-accent hover:text-accent"
-              >
-                Resume
-              </a>
             </nav>
           </div>
         </header>

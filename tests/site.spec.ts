@@ -1,5 +1,3 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
@@ -8,11 +6,11 @@ import AxeBuilder from '@axe-core/playwright';
 const isVercelInsights = (url: string) => new URL(url).pathname.startsWith('/_vercel/insights');
 
 // These phrases contradict the agreed career facts (see app/content.ts).
-// If one appears, the site or the resume states something that is not true.
+// If one appears, the site states something that is not true.
 const FORBIDDEN_CLAIMS = [/submillimet/i, /six factories/i, /code review/i, /sole developer of/i];
 
 // A Turkish mobile number in any common spelling. The phone number must never
-// be published on the site or in the resume.
+// be published on the site.
 const PHONE = /(\+90|\b0)?[\s(]*5\d{2}[\s)]*\d{3}[\s-]*\d{2}[\s-]*\d{2}\b/;
 
 test('every section the navigation points to exists, with a heading', async ({ page }) => {
@@ -81,20 +79,15 @@ test('search engines get a canonical URL, a preview image and structured data', 
   expect((await request.get('/sitemap.xml')).status()).toBe(200);
 });
 
-test('the resume link serves a PDF', async ({ request }) => {
-  const res = await request.get('/resume.pdf');
-  expect(res.status()).toBe(200);
-  expect(res.headers()['content-type']).toBe('application/pdf');
+test('no resume file is published', async ({ page, request }) => {
+  expect((await request.get('/resume.pdf')).status()).toBe(404);
+  await page.goto('/');
+  await expect(page.locator('a[href$=".pdf"]')).toHaveCount(0);
 });
 
-test('the site and the resume publish no phone number and no contradicted claim', async ({ page }) => {
+test('the site publishes no phone number and no contradicted claim', async ({ page }) => {
   await page.goto('/');
-  const sources = {
-    site: await page.locator('body').innerText(),
-    resume: readFileSync(join(__dirname, '..', 'resume', 'resume.html'), 'utf8')
-  };
-  for (const [name, text] of Object.entries(sources)) {
-    expect(text, `${name} contains a phone number`).not.toMatch(PHONE);
-    for (const claim of FORBIDDEN_CLAIMS) expect(text, `${name} says ${claim}`).not.toMatch(claim);
-  }
+  const text = await page.locator('body').innerText();
+  expect(text, 'the site contains a phone number').not.toMatch(PHONE);
+  for (const claim of FORBIDDEN_CLAIMS) expect(text, `the site says ${claim}`).not.toMatch(claim);
 });
