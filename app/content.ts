@@ -202,11 +202,17 @@ export const skills = [
   { area: 'Languages', items: 'C++, Python, C#, TypeScript, JavaScript, SQL' }
 ];
 
-export const education = {
-  degree: 'B.Sc. in Computer Engineering',
-  school: 'Bahçeşehir University, Istanbul',
-  period: '2020 – 2025',
-  detail: 'Full scholarship, taught in English'
-};
+export const education = [
+  {
+    title: 'B.Sc. in Computer Engineering',
+    school: 'Bahçeşehir University, Istanbul',
+    detail: '2020 – 2025. Full scholarship, taught in English.'
+  },
+  {
+    title: 'Science & Math',
+    school: 'Bornova Anatolian High School, Izmir',
+    detail: '2016 – 2020'
+  }
+];
 
 export const languages = 'Turkish (native), English (advanced)';

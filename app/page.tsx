@@ -194,12 +194,14 @@ export default function Page() {
         <div className="mt-16 grid gap-10 md:grid-cols-3">
           <div>
             <h3 className="text-xl font-semibold">Education</h3>
-            <p className="mt-3 leading-relaxed">
-              {education.degree}, {education.school}
-            </p>
-            <p className="mt-1 text-[15px] text-muted">
-              {education.period}. {education.detail}.
-            </p>
+            {education.map((item) => (
+              <div key={item.school} className="mt-3">
+                <p className="leading-relaxed">
+                  {item.title}, {item.school}
+                </p>
+                <p className="mt-1 text-[15px] text-muted">{item.detail}</p>
+              </div>
+            ))}
           </div>
           <div>
             <h3 className="text-xl font-semibold">Spoken languages</h3>
