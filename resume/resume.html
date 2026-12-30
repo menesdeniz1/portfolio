@@ -34,9 +34,9 @@
 <div class="role">Software Engineer</div>
 <ul>
   <li>Built three production vision systems (fiber analysis, parquet defect inspection, panel geometry inspection) as the sole developer through their first production release: wrote all of the software and algorithms, from camera acquisition and model training to backend services, databases and operator interfaces.</li>
-  <li><b>Patented Fiber Analysis:</b> Developed and deployed vision software analyzing MDF fibers across three factories, reducing CAPEX by 88% versus the commercial alternative. Named inventor on the patent held by the employer. Current generation in Python: a headless engine and a PySide6 interface over WebSocket IPC, Basler acquisition, YOLO segmentation through ONNX Runtime, Siemens S7 and OPC UA, PostgreSQL and Redis, with automated tests gating every release. The earlier generation was C++/Qt.</li>
-  <li><b>Parquet Defect Inspection:</b> A C++17/Qt 6 application with a five-stage, multithreaded acquisition, stitching and inference pipeline. YOLO segmentation through ONNX Runtime with OpenVINO or DirectML, tiled inference and INT8 quantization, running in real time on Windows industrial PCs with integrated GPUs. Collected and labelled the data and trained the models. In production since June 2026, now on three lines, matching inspectors’ pass/fail decisions on 99.83% of test products; rollout to 18 lines planned.</li>
-  <li><b>Panel Geometry Inspection:</b> Diagonal and squareness measurement to within 5 mm on 8 m panels with dual Basler cameras, OpenCV and PLC-derived calibration. C++17 with a unit-tested core library and an HTTP API. In production on one line.</li>
+  <li><b>Patented Fiber Analysis:</b> Developed and deployed vision software analyzing MDF fibers across three factories, reducing CAPEX by 88% versus the commercial alternative. Named inventor on the patent held by the employer. Current generation in Python: a measurement engine and a separate PySide6 interface, Basler acquisition, YOLO segmentation through ONNX Runtime, Siemens S7 and OPC UA, PostgreSQL and supervised Windows services. The earlier generation was C++/Qt.</li>
+  <li><b>Parquet Defect Inspection:</b> A C++17/Qt 6 application with a five-stage, multithreaded pipeline from acquisition to storage. A YOLO model runs through ONNX Runtime with DirectML or OpenVINO; defects are signalled to the PLC over OPC UA or S7, with inspection history and Excel reports for operators. Collected and labelled the data and trained the models. In production since June 2026, now on three lines in two factories, matching inspectors’ pass/fail decisions on 99.83% of test products; rollout to 18 lines planned.</li>
+  <li><b>Panel Geometry Inspection:</b> Measures the diagonals and squareness of panels up to 8 m long with a Basler line-scan camera and OpenCV. C++17/Qt 6 with a hardware-free, unit-tested core library, Siemens S7 communication and watchdog restart. In production on one line.</li>
   <li><b>Truck Load Measurement:</b> Contributed to a system that fuses four SICK LiDAR streams with motion compensation for truck cargo volume estimation; in use at five sites.</li>
   <li>Management projected EUR 11.57M combined financial impact upon planned rollout of these four projects.</li>
 </ul>
@@ -50,8 +50,8 @@
 <h2>Projects</h2>
 <ul>
   <li><b>Devir</b> (TypeScript, PixiJS 8, Vite): Published single-player browser strategy game with five ages, 15 units, 10 towers and three AI difficulty levels. Deterministic simulation core with seeded randomness and checksummed saves; an architecture test enforces the layer rules; covered by unit and end-to-end tests. Built by directing AI coding agents.</li>
-  <li><b>Travelplan</b> (Python, Playwright, SQLite): Route and fare search engine that combines flights with train and bus legs: best-first chain search over a fixed flight-search budget, calendar-price pruning, cost and risk scoring; tests run in GitHub Actions. Built by directing AI coding agents.</li>
-  <li><b>Dad’s on Duty</b> (Godot 4, GDScript, ENet): Online co-op physics game, a hobby project in development. Host-authoritative networking (binary snapshots, clock sync, server-side validation), navigation and perception AI, proximity voice chat. Built by directing AI coding agents.</li>
+  <li><b>TravelPlan</b> (Python, Playwright, SQLite): Route and fare search engine that combines flights with train and bus legs: best-first chain search over a fixed flight-search budget, calendar-price pruning, cost and risk scoring; tests run in GitHub Actions. Built by directing AI coding agents.</li>
+  <li><b>Dad’s on Duty</b> (Unity 6, C#): Online co-op physics game for one to four players, a hobby project in development. Engine-free C# core for rules, enemy AI and a custom binary network protocol; proximity voice chat. Built by directing AI coding agents.</li>
   <li><b>Unity case studies</b> (Unity, C#): Take-home projects for game studios: a Blast-style puzzle (BFS matching, rocket power-ups, obstacle-aware gravity) and a PAC-MAN clone (state-pattern ghost AI, BFS pathfinding).</li>
   <li><b>Open-source contribution:</b> Built map-mode, presenter and annotation features for docwalk, a Markdown-to-slides web app (TypeScript, React); developed with AI coding agents.</li>
 </ul>
@@ -64,7 +64,7 @@
 <div class="skills">
   <p><b>Languages:</b> C++, Python, C#, TypeScript, JavaScript, SQL</p>
   <p><b>Computer Vision &amp; ML:</b> OpenCV, PyTorch (Ultralytics YOLO), CUDA training, ONNX Runtime (OpenVINO, DirectML), INT8 quantization</p>
-  <p><b>Systems &amp; Backend:</b> Qt, PySide6, FastAPI, Flask, Redis, PostgreSQL, SQLite, Kafka, multithreading, IPC, WebSocket</p>
+  <p><b>Backend, Web &amp; Desktop:</b> FastAPI, Flask, React, Next.js, PostgreSQL, SQLite, Redis, Kafka, Qt 6, PySide6, multithreading, IPC</p>
   <p><b>Industrial Integration:</b> Basler Pylon, SICK LiDAR, Siemens S7 / Snap7, OPC UA</p>
   <p><b>Testing &amp; Deployment:</b> Git, Docker Compose, GitHub Actions, CMake, CTest, pytest, Vitest, Playwright</p>
   <p><b>Game Development:</b> Unity, Godot, PixiJS &nbsp;·&nbsp; <b>Spoken languages:</b> Turkish (native), English (advanced)</p>

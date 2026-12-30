@@ -7,7 +7,7 @@ import { links, profile } from './content';
 
 const inter = Inter({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-inter' });
 
-const title = `${profile.name} · Software Engineer, Computer Vision & C++`;
+const title = `${profile.name} · Software Engineer: Vision, Automation & Full-Stack`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

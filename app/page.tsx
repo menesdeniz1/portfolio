@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { SITE_URL } from './site';
 import {
+  capabilities,
   education,
   featured,
   highlights,
@@ -60,7 +61,7 @@ const personJsonLd = {
   address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
   worksFor: { '@type': 'Organization', name: 'Kastamonu Entegre' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bahçeşehir University' },
-  knowsAbout: ['Computer vision', 'C++', 'Python', 'Industrial automation', 'Game development'],
+  knowsAbout: ['Computer vision', 'C++', 'Python', 'TypeScript', 'Industrial automation', 'Full-stack web development', 'Game development'],
   sameAs: [links.github, links.linkedin, links.itch]
 };
 
@@ -110,6 +111,17 @@ export default function Page() {
           ))}
         </ul>
       </section>
+
+      <Section id="what-i-build" title="What I build">
+        <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {capabilities.map((c) => (
+            <li key={c.title}>
+              <h3 className="font-semibold tracking-tight">{c.title}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{c.text}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <Section id="experience" title="Experience">
         <ol className="space-y-14">
@@ -204,7 +216,7 @@ export default function Page() {
             <h3 className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-muted">How I work</h3>
             <p className="mt-3 leading-relaxed text-muted">
               In my personal projects I direct AI coding agents such as Claude Code. I define the architecture, the
-              tests and the acceptance criteria; each project’s README says how it was built.
+              tests and the acceptance criteria. Projects built that way say so above.
             </p>
           </div>
         </div>

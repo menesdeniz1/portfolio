@@ -6,13 +6,13 @@ export const profile = {
   name: 'Mücahid Enes Deniz',
   shortName: 'Enes Deniz',
   role: 'Software Engineer',
-  focus: 'Industrial computer vision · C++ & Python',
+  focus: 'Computer vision · Industrial automation · Full-stack',
   location: 'Istanbul, Türkiye',
   email: 'mucahidenesdeniz@gmail.com',
   summary:
-    'I build production computer vision and industrial automation software in C++ and Python, from camera acquisition and model training to PLC integration and operator interfaces. In my own time I build games.',
+    'I build software end to end: computer vision and automation systems that run on factory lines, desktop interfaces for the people who operate them, and the backends, dashboards and web apps around them. Mostly in C++, Python and TypeScript.',
   description:
-    'Software engineer building production computer vision and industrial automation systems in C++ and Python. Named inventor on a patented fiber analysis system running in three factories.'
+    'Software engineer building computer vision, industrial automation, desktop and full-stack web software in C++, Python and TypeScript.'
 };
 
 export const links = {
@@ -26,7 +26,26 @@ export const highlights = [
   { value: '3', label: 'production vision systems built as the sole developer through first release' },
   { value: '3 factories', label: 'run the patented fiber analysis system' },
   { value: '99.83%', label: "match with inspectors' pass/fail decisions on parquet test products" },
-  { value: '5 mm', label: 'measurement tolerance on 8 m panels' }
+  { value: '88%', label: 'lower capital expenditure than the commercial fiber analysis alternative' }
+];
+
+export const capabilities = [
+  {
+    title: 'Computer vision & ML',
+    text: 'Camera acquisition, data labelling, model training and real-time inference with OpenCV, YOLO and ONNX Runtime.'
+  },
+  {
+    title: 'Industrial integration',
+    text: 'PLC and OPC UA communication, industrial cameras and LiDAR, and services that restart themselves on the factory floor.'
+  },
+  {
+    title: 'Desktop applications',
+    text: 'Operator interfaces in Qt 6 and PySide6, with inspection history, image review and Excel reports.'
+  },
+  {
+    title: 'Web & backend',
+    text: 'REST APIs, databases, background workers, dashboards and React frontends, tested in CI.'
+  }
 ];
 
 export type Job = {
@@ -50,18 +69,18 @@ export const jobs: Job[] = [
     systems: [
       {
         name: 'Fiber analysis (patented)',
-        text: 'Vision software that analyzes MDF fibers in three factories and cut capital expenditure by 88% versus the commercial alternative. I am a named inventor on the patent, which the employer holds. The current generation is Python: a headless engine and a PySide6 interface over WebSocket IPC, PostgreSQL and Redis with a local SQLite outbox for database outages, and Docker services with health-gated updates that roll back on failure. The earlier generation was C++/Qt.',
-        tags: ['Python', 'PySide6', 'Basler', 'YOLO', 'ONNX Runtime', 'Siemens S7', 'OPC UA', 'Kafka']
+        text: 'Vision software that measures MDF fibers in three factories and cut capital expenditure by 88% versus the commercial alternative. I am a named inventor on the patent, which the employer holds. The current generation is Python: a measurement engine and a separate PySide6 interface, automated lens and light control, line status over OPC UA, PostgreSQL storage, and supervised Windows services with health checks. The earlier generation was C++/Qt.',
+        tags: ['Python', 'PySide6', 'Basler', 'YOLO', 'ONNX Runtime', 'Siemens S7', 'OPC UA', 'PostgreSQL']
       },
       {
         name: 'Parquet defect inspection',
-        text: 'A C++17/Qt 6 application with a five-stage, multithreaded acquisition, stitching and inference pipeline with bounded queues. YOLO segmentation through ONNX Runtime with OpenVINO or DirectML and tiled inference runs in real time on Windows industrial PCs with integrated GPUs, without a discrete GPU. I collected and labelled the data, trained the models and built tooling for INT8 quantization and replay-based threshold tuning. In production since June 2026, now on three lines, matching inspectors’ pass/fail decisions on 99.83% of test products; rollout to 18 lines is planned.',
-        tags: ['C++17', 'Qt 6', 'OpenVINO', 'DirectML', 'INT8', 'SQLite']
+        text: 'A C++17/Qt 6 application with a five-stage, multithreaded pipeline: acquisition, stitching, inference, decision and storage. A YOLO model runs through ONNX Runtime, with DirectML on NVIDIA cards or OpenVINO on Intel integrated graphics, and defective boards are signalled to the PLC over OPC UA or S7. Operators get inspection history, side-by-side image review and Excel reports. I collected and labelled the data and trained the models. In production since June 2026, now on three lines in two factories, matching inspectors’ pass/fail decisions on 99.83% of test products; rollout to 18 lines is planned.',
+        tags: ['C++17', 'Qt 6', 'YOLO', 'OpenVINO', 'DirectML', 'OPC UA', 'SQLite']
       },
       {
         name: 'Panel geometry inspection',
-        text: 'Diagonal and squareness measurement to within 5 mm on 8 m panels with dual Basler cameras, OpenCV and PLC-derived calibration. C++17 with a UI-independent, unit-tested core library and an HTTP API. In production on one line, with watchdog-based restart and camera fault recovery.',
-        tags: ['C++17', 'OpenCV', 'Basler', 'Redis', 'Kafka']
+        text: 'Measures the diagonals and squareness of panels up to 8 m long with a Basler line-scan camera and OpenCV. C++17 and Qt 6 with a hardware-free, unit-tested core library, Siemens S7 communication, and results sent to SQLite and Redis. In production on one line, with a watchdog that restarts the application if it hangs.',
+        tags: ['C++17', 'Qt 6', 'OpenCV', 'Basler', 'Siemens S7', 'Redis']
       },
       {
         name: 'Truck load measurement',
@@ -115,7 +134,7 @@ export const featured: Project = {
 
 export const projects: Project[] = [
   {
-    name: 'Travelplan',
+    name: 'TravelPlan',
     kind: 'Route and fare search engine',
     text: 'Finds trips across Europe and Turkey that combine flights with train and bus legs: a best-first chain search over a fixed flight-search budget, calendar-price pruning, time-zone-aware connection rules, and cost and risk scoring. A multithreaded HTTP server, a Playwright browser pool, SQLite caches and a Telegram bot; tests run in GitHub Actions on Linux and Windows. Built by directing AI coding agents.',
     tags: ['Python', 'Playwright', 'SQLite'],
@@ -131,19 +150,26 @@ export const projects: Project[] = [
   {
     name: "Dad's on Duty",
     kind: 'Online co-op game · in development',
-    text: 'A four-player physics game, a hobby project. Host-authoritative networking with binary snapshots, clock sync, interpolation and server-side validation of player actions; navigation and perception AI; proximity voice chat; unit tests and a multi-process scenario suite. Built by directing AI coding agents. Source is private.',
-    tags: ['Godot 4', 'GDScript', 'ENet'],
+    text: 'A first-person physics comedy for one to four players, a hobby project. An engine-free C# core holds the rules, the enemy AI and a custom binary network protocol, so it builds and runs its tests without Unity. The host simulates the world and sends compressed snapshots; proximity voice chat is built in. Built by directing AI coding agents. Source is private.',
+    tags: ['Unity 6', 'C#', 'Netcode for GameObjects'],
     links: []
   },
   {
     name: 'docwalk',
     kind: 'Open-source contribution',
-    text: 'Added map mode, presenter pacing and annotation features to docwalk, a Markdown-to-slides web app, and extended its remote control. Built by directing AI coding agents.',
+    text: 'Contributed map mode, presenter pacing, annotation features and follower mirroring to docwalk, a Markdown-to-slides web app. Built by directing AI coding agents.',
     tags: ['TypeScript', 'React'],
     links: [
       { label: 'Live app', href: 'https://emindeniz99.github.io/docwalk/' },
       { label: 'Source', href: 'https://github.com/emindeniz99/docwalk' }
     ]
+  },
+  {
+    name: 'KeepAwake',
+    kind: 'Desktop utility',
+    text: 'A system-tray app that keeps a computer awake during scheduled hours, with a work/break timer. Separate Windows and Linux/X11 backends behind a Qt-free core; GitHub Actions builds the Windows installer, and the in-app updater checks each download against its SHA-256. Built by directing AI coding agents.',
+    tags: ['Python', 'PySide6', 'PyInstaller'],
+    links: [{ label: 'Source', href: 'https://github.com/menesdeniz1/keepawake' }]
   },
   {
     name: 'Unity case studies',
@@ -157,8 +183,9 @@ export const projects: Project[] = [
 export const skills = [
   { area: 'Languages', items: 'C++, Python, C#, TypeScript, JavaScript, SQL' },
   { area: 'Computer vision & ML', items: 'OpenCV, PyTorch (Ultralytics YOLO), CUDA training, ONNX Runtime (OpenVINO, DirectML), INT8 quantization' },
-  { area: 'Systems & backend', items: 'Qt, PySide6, FastAPI, Flask, PostgreSQL, Redis, SQLite, Kafka, multithreading, IPC' },
-  { area: 'Industrial integration', items: 'Basler Pylon, SICK LiDAR, Siemens S7, OPC UA' },
+  { area: 'Web & backend', items: 'FastAPI, Flask, REST APIs, React, Next.js, Tailwind CSS, PostgreSQL, SQLite, Redis, Kafka' },
+  { area: 'Desktop & systems', items: 'Qt 6, PySide6, multithreading, IPC, Windows services, Excel reporting' },
+  { area: 'Industrial integration', items: 'PLC communication (Siemens S7), OPC UA, Basler pylon, SICK LiDAR' },
   { area: 'Testing & delivery', items: 'Git, Docker Compose, GitHub Actions, CMake, CTest, pytest, Vitest, Playwright' },
   { area: 'Game development', items: 'Unity, Godot, PixiJS' },
   { area: 'AI-assisted development', items: 'Claude Code and Codex agent workflows' }
